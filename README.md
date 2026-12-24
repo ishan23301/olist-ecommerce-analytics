@@ -32,6 +32,10 @@ python3 notebooks/build_olist_star_schema.py
 4. Build Executive, Customer, Logistics, Product, and Recommendations dashboards.
 5. Publish the finished workbook to Tableau Public.
 
+Project documentation, data dictionary, and dashboard wireframes:
+
+- [Olist project guide](docs/olist_project_guide.html)
+
 ## Data source
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)

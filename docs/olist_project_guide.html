@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olist Analytics Project Guide</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --blue: #246bce;
+      --sky: #eaf3ff;
+      --green: #16856b;
+      --orange: #e59a32;
+      --red: #b94b55;
+      --ink: #1f2937;
+      --muted: #687386;
+      --line: #dde4ec;
+      --panel: #f7f9fc;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #edf2f7;
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 42px 24px;
+    }
+    .topbar-inner, main { max-width: 1180px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 38px; }
+    h2 { color: var(--navy); margin-top: 0; }
+    h3 { color: var(--navy); }
+    .subtitle { color: #dbe8f7; max-width: 780px; }
+    .links a { color: white; margin-right: 18px; }
+    main { padding: 24px; }
+    section {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(31, 41, 55, 0.04);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border-top: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 112px;
+    }
+    .kpi strong { display: block; color: var(--navy); font-size: 24px; }
+    .kpi span { color: var(--muted); font-size: 13px; }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 8px;
+    }
+    .pipeline-step {
+      background: var(--sky);
+      border: 1px solid #ccdcf2;
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 98px;
+      text-align: center;
+    }
+    .pipeline-arrow { text-align: center; color: var(--blue); font-size: 24px; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: white;
+      text-align: left;
+      padding: 9px;
+      white-space: nowrap;
+    }
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 9px;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    code {
+      background: #eef2f7;
+      border-radius: 4px;
+      padding: 2px 5px;
+      color: #19324d;
+    }
+    pre {
+      background: #152235;
+      color: #ecf4ff;
+      border-radius: 8px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--panel);
+    }
+    .status { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: 12px; }
+    .done { background: #d9f3ea; color: #0d6651; }
+    .next { background: #fff0d4; color: #8b5b13; }
+    .wireframe {
+      border: 2px solid #b9c6d6;
+      border-radius: 10px;
+      background: #f3f6fa;
+      padding: 14px;
+    }
+    .wireframe-header {
+      background: var(--navy);
+      color: white;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .wire-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+    }
+    .wire-card {
+      background: white;
+      border: 1px solid #ccd6e2;
+      border-radius: 5px;
+      min-height: 70px;
+      padding: 8px;
+      font-size: 12px;
+    }
+    .span3 { grid-column: span 3; }
+    .span4 { grid-column: span 4; }
+    .span6 { grid-column: span 6; }
+    .span8 { grid-column: span 8; }
+    .span12 { grid-column: span 12; }
+    .chart-placeholder {
+      margin-top: 8px;
+      height: 54px;
+      border: 1px dashed #9baabd;
+      background: linear-gradient(135deg, #edf4fd 25%, #dfeafa 25%, #dfeafa 50%, #edf4fd 50%, #edf4fd 75%, #dfeafa 75%);
+      background-size: 16px 16px;
+    }
+    .recommendation {
+      border-left: 4px solid var(--orange);
+      background: #fff9ef;
+      padding: 12px 14px;
+      margin: 8px 0;
+    }
+    .small { color: var(--muted); font-size: 13px; }
+    details { border-top: 1px solid var(--line); padding: 10px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; color: var(--navy); font-weight: 700; }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline { grid-template-columns: 1fr; }
+      .pipeline-arrow { transform: rotate(90deg); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Olist E-commerce Analytics Project</h1>
+      <p class="subtitle">Data preparation, current data state, data dictionary, findings, and Tableau dashboard plan.</p>
+      <p class="links">
+        <a href="https://github.com/ishan23301/olist-ecommerce-analytics">GitHub repository</a>
+        <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist Kaggle dataset</a>
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Executive snapshot</h2>
+      <p>These figures describe all 99,441 orders in the historical Olist dataset after processing.</p>
+      <div class="kpi-grid">
+        <div class="kpi"><strong>99,441</strong><span>Total orders</span></div>
+        <div class="kpi"><strong>R$13.59M</strong><span>Product revenue</span></div>
+        <div class="kpi"><strong>R$136.68</strong><span>Average order value</span></div>
+        <div class="kpi"><strong>3.1%</strong><span>Repeat-purchase rate</span></div>
+        <div class="kpi"><strong>6.8%</strong><span>Late-delivery rate</span></div>
+        <div class="kpi"><strong>4.16</strong><span>Average review score</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Raw data received</h2>
+      <p>The source dataset contains nine public CSV files. It has approximately 100K orders and 112K order-line records.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Raw file</th><th>Rows</th><th>Columns</th><th>Main purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>olist_orders_dataset.csv</code></td><td>99,441</td><td>8</td><td>Order status and purchase, carrier, delivery, and estimated dates</td></tr>
+            <tr><td><code>olist_customers_dataset.csv</code></td><td>99,441</td><td>5</td><td>Customer identifiers and geographic attributes</td></tr>
+            <tr><td><code>olist_order_items_dataset.csv</code></td><td>112,650</td><td>7</td><td>Products, sellers, prices, and freight</td></tr>
+            <tr><td><code>olist_order_payments_dataset.csv</code></td><td>103,886</td><td>5</td><td>Payment types, installments, and payment values</td></tr>
+            <tr><td><code>olist_order_reviews_dataset.csv</code></td><td>99,224</td><td>7</td><td>Review scores and optional review comments</td></tr>
+            <tr><td><code>olist_products_dataset.csv</code></td><td>32,951</td><td>9</td><td>Product categories and physical attributes</td></tr>
+            <tr><td><code>olist_sellers_dataset.csv</code></td><td>3,095</td><td>4</td><td>Seller identifiers and locations</td></tr>
+            <tr><td><code>olist_geolocation_dataset.csv</code></td><td>1,000,163</td><td>5</td><td>ZIP-prefix latitude and longitude</td></tr>
+            <tr><td><code>product_category_name_translation.csv</code></td><td>71</td><td>2</td><td>Portuguese-to-English product category names</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Example raw order</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>order_id</th><th>customer_id</th><th>order_status</th><th>purchase_timestamp</th><th>delivered_customer_date</th><th>estimated_date</th></tr></thead>
+          <tbody>
+            <tr><td>e481f51cbdc54678b7cc49136f2d6af7</td><td>9ef432eb6251297304e76186b10a928d</td><td>delivered</td><td>2017-10-02 10:56:33</td><td>2017-10-10 21:25:13</td><td>2017-10-18</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Python and SQL changes made</h2>
+      <div class="pipeline">
+        <div class="pipeline-step"><strong>Raw CSVs</strong><br><span class="small">Nine source files</span></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step"><strong>Clean and merge</strong><br><span class="small">Dates, keys, translations</span></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step"><strong>Model</strong><br><span class="small">Facts and dimensions</span></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step"><strong>Derive analytics</strong><br><span class="small">RFM, cohorts, KPIs</span></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step"><strong>Tableau-ready CSVs</strong><br><span class="small">12 output files</span></div>
+      </div>
+
+      <h3>Python transformations</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Date and delivery fields</h3>
+          <ul>
+            <li>Converted order timestamps to datetime.</li>
+            <li>Created purchase date, purchase month, and purchase year.</li>
+            <li>Calculated delivery days from purchase to customer delivery.</li>
+            <li>Calculated delivery variance versus the estimated date.</li>
+            <li>Created early, on-time, 1–3-day late, 4+-day late, and not-delivered categories.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Revenue and aggregation fields</h3>
+          <ul>
+            <li>Aggregated item count and product count per order.</li>
+            <li>Summed product price into order product revenue.</li>
+            <li>Summed freight and payment values per order.</li>
+            <li>Calculated gross revenue as product revenue plus freight.</li>
+            <li>Calculated average order value as revenue divided by distinct orders.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Customer segmentation</h3>
+          <ul>
+            <li>Calculated recency, frequency, and monetary value.</li>
+            <li>Created RFM scores on a 1–5 scale.</li>
+            <li>Created Champions, Loyal Customers, Potential Loyalists, At Risk, Hibernating, and Needs Attention segments.</li>
+            <li>Used the latest dataset purchase date plus one day as the RFM snapshot date.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Retention and geography</h3>
+          <ul>
+            <li>Created customer cohort month from the first purchase month.</li>
+            <li>Calculated cohort index and month-over-month retention.</li>
+            <li>Aggregated orders, revenue, late orders, review scores, and late rates by state.</li>
+            <li>Matched state locations to averaged geolocation latitude and longitude.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>MySQL validation SQL</h3>
+      <pre>SELECT COUNT(*) AS order_count,
+       SUM(product_revenue) AS product_revenue,
+       AVG(product_revenue) AS average_order_revenue
+FROM fact_orders;
+
+SELECT purchase_month,
+       COUNT(*) AS orders,
+       SUM(product_revenue) AS product_revenue,
+       SUM(product_revenue) / COUNT(*) AS aov
+FROM fact_orders
+GROUP BY purchase_month
+ORDER BY purchase_month;</pre>
+    </section>
+
+    <section>
+      <h2>4. Data shape today</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Modeled file</th><th>Rows</th><th>Columns</th><th>Purpose</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>fact_orders.csv</code></td><td>99,441</td><td>31</td><td>One row per order with revenue, delivery, customer, and review measures</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>fact_order_items.csv</code></td><td>112,650</td><td>19</td><td>One row per order item</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>dim_customer.csv</code></td><td>96,096</td><td>5</td><td>Unique customer dimension</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>dim_product.csv</code></td><td>32,951</td><td>10</td><td>Product and English category dimension</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>dim_seller.csv</code></td><td>3,095</td><td>4</td><td>Seller dimension</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>dim_date.csv</code></td><td>774</td><td>9</td><td>Complete purchase-date calendar</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>rfm_customer.csv</code></td><td>96,096</td><td>10</td><td>Customer recency, frequency, monetary value, and segment</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>cohort_retention.csv</code></td><td>225</td><td>5</td><td>Cohort month, cohort index, size, and retention</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>monthly_kpis.csv</code></td><td>25</td><td>7</td><td>Monthly orders, customers, revenue, review, and AOV</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>category_performance.csv</code></td><td>73</td><td>5</td><td>Category revenue, freight, units, and reviews</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>seller_performance.csv</code></td><td>3,095</td><td>7</td><td>Seller revenue, units, orders, location, and reviews</td><td><span class="status done">Ready</span></td></tr>
+            <tr><td><code>geo_state.csv</code></td><td>27</td><td>9</td><td>State-level revenue, late delivery, reviews, and coordinates</td><td><span class="status done">Ready</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Example modeled order</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>order_id</th><th>customer_state</th><th>purchase_month</th><th>product_revenue</th><th>delivery_days</th><th>delivery_vs_estimate</th><th>delivery_category</th><th>review_score</th></tr></thead>
+          <tbody>
+            <tr><td>e481f51cbdc54678b7cc49136f2d6af7</td><td>SP</td><td>2017-10</td><td>29.99</td><td>8</td><td>-8</td><td>Early</td><td>4.0</td></tr>
+            <tr><td>53cdb2fc8bc7dce0b6741e2150273451</td><td>BA</td><td>2018-07</td><td>118.70</td><td>13</td><td>-6</td><td>Early</td><td>4.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Data definition table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Table / field</th><th>Type</th><th>Business meaning</th><th>Derivation or notes</th></tr></thead>
+          <tbody>
+            <tr><td><code>fact_orders.order_id</code></td><td>String</td><td>Unique marketplace order</td><td>Primary identifier from raw orders</td></tr>
+            <tr><td><code>fact_orders.customer_key</code></td><td>String</td><td>Unique customer across orders</td><td>Customer unique ID</td></tr>
+            <tr><td><code>fact_orders.purchase_date</code></td><td>Date</td><td>Normalized order purchase date</td><td>Derived from purchase timestamp</td></tr>
+            <tr><td><code>fact_orders.purchase_month</code></td><td>String</td><td>Month of purchase</td><td>YYYY-MM format</td></tr>
+            <tr><td><code>fact_orders.product_revenue</code></td><td>Decimal</td><td>Sum of item prices</td><td>Excludes freight</td></tr>
+            <tr><td><code>fact_orders.freight_value</code></td><td>Decimal</td><td>Freight charged</td><td>Sum of item freight values</td></tr>
+            <tr><td><code>fact_orders.gross_revenue</code></td><td>Decimal</td><td>Total product plus freight revenue</td><td>product_revenue + freight_value</td></tr>
+            <tr><td><code>fact_orders.delivery_days</code></td><td>Integer</td><td>Purchase-to-delivery duration</td><td>Customer delivery date minus purchase timestamp</td></tr>
+            <tr><td><code>fact_orders.delivery_vs_estimate_days</code></td><td>Integer</td><td>Delivery variance to estimate</td><td>Positive = late; negative = early</td></tr>
+            <tr><td><code>fact_orders.delivery_category</code></td><td>Category</td><td>Business-friendly delivery bucket</td><td>Early, on time, 1–3 days late, 4+ days late, not delivered</td></tr>
+            <tr><td><code>fact_orders.is_delivered</code></td><td>Boolean</td><td>Whether the customer received the order</td><td>True if customer delivery timestamp exists</td></tr>
+            <tr><td><code>fact_orders.is_late</code></td><td>Boolean</td><td>Whether the order missed its estimate</td><td>True if variance is greater than zero</td></tr>
+            <tr><td><code>fact_orders.review_score</code></td><td>Decimal</td><td>Order review score</td><td>Average when multiple reviews exist; range 1–5</td></tr>
+            <tr><td><code>rfm_customer.recency</code></td><td>Integer</td><td>Days since latest purchase</td><td>Lower generally means more recent</td></tr>
+            <tr><td><code>rfm_customer.frequency</code></td><td>Integer</td><td>Distinct order count</td><td>Number of customer orders</td></tr>
+            <tr><td><code>rfm_customer.monetary</code></td><td>Decimal</td><td>Customer product revenue</td><td>Sum of order product revenue</td></tr>
+            <tr><td><code>rfm_customer.r_score/f_score/m_score</code></td><td>Integer</td><td>RFM component score</td><td>Ranked into five bands</td></tr>
+            <tr><td><code>rfm_customer.segment</code></td><td>Category</td><td>Marketing or retention segment</td><td>Rule-based from RFM scores</td></tr>
+            <tr><td><code>cohort_retention.cohort_month</code></td><td>String</td><td>Customer first-purchase month</td><td>Derived from earliest purchase</td></tr>
+            <tr><td><code>cohort_retention.cohort_index</code></td><td>Integer</td><td>Months after first purchase</td><td>0 = acquisition month</td></tr>
+            <tr><td><code>cohort_retention.retention_rate</code></td><td>Decimal</td><td>Month-specific repeat activity rate</td><td>Active customers / cohort size</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Findings for the Tableau story</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Retention</h3>
+          <strong>3.1%</strong>
+          <p>Only a small share of customers have more than one order.</p>
+        </div>
+        <div class="card">
+          <h3>Logistics</h3>
+          <strong>6.8%</strong>
+          <p>Delivered orders arrived after the estimated date.</p>
+        </div>
+        <div class="card">
+          <h3>Customer experience</h3>
+          <strong>-0.267</strong>
+          <p>Pearson correlation between delivery delay and review score.</p>
+        </div>
+      </div>
+
+      <h3>RFM segment mix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Segment</th><th>Customers</th><th>Share</th></tr></thead>
+          <tbody>
+            <tr><td>At Risk</td><td>22,975</td><td>23.9%</td></tr>
+            <tr><td>Loyal Customers</td><td>19,306</td><td>20.1%</td></tr>
+            <tr><td>Hibernating</td><td>15,463</td><td>16.1%</td></tr>
+            <tr><td>Potential Loyalists</td><td>15,389</td><td>16.0%</td></tr>
+            <tr><td>Champions</td><td>15,376</td><td>16.0%</td></tr>
+            <tr><td>Needs Attention</td><td>7,587</td><td>7.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Highest late-delivery states</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>State</th><th>Orders</th><th>Revenue</th><th>Late rate</th><th>Average review</th></tr></thead>
+          <tbody>
+            <tr><td>AL</td><td>413</td><td>R$80,315</td><td>21%</td><td>3.76</td></tr>
+            <tr><td>MA</td><td>747</td><td>R$119,648</td><td>17%</td><td>3.76</td></tr>
+            <tr><td>SE</td><td>350</td><td>R$58,921</td><td>15%</td><td>3.81</td></tr>
+            <tr><td>PI</td><td>495</td><td>R$86,914</td><td>13%</td><td>3.92</td></tr>
+            <tr><td>CE</td><td>1,336</td><td>R$227,255</td><td>13%</td><td>3.85</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Tableau dashboard plan</h2>
+      <p class="small">Build these dashboards in Tableau Desktop. Use one action to switch between pages or to highlight related state, category, and customer data.</p>
+
+      <h3>Dashboard A: Executive Summary</h3>
+      <div class="wireframe">
+        <div class="wireframe-header">Executive Summary</div>
+        <div class="wire-grid">
+          <div class="wire-card span3"><strong>Orders</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span3"><strong>Revenue</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span3"><strong>AOV</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span3"><strong>Late Delivery</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span8"><strong>Revenue and AOV trend by month</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span4"><strong>Top categories by revenue</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span6"><strong>Revenue by state</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span6"><strong>Delivery category mix</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span12"><strong>Filters:</strong> Purchase month, state, order status, category</div>
+        </div>
+      </div>
+      <p><strong>Show:</strong> overall scale, trend, category concentration, geographic contribution, and delivery health.</p>
+
+      <h3>Dashboard B: Customer Analytics</h3>
+      <div class="wireframe">
+        <div class="wireframe-header">Customer Analytics</div>
+        <div class="wire-grid">
+          <div class="wire-card span4"><strong>RFM segment mix</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span8"><strong>Recency vs frequency scatter</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span8"><strong>Cohort retention heatmap</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span4"><strong>Repeat customer share</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span12"><strong>Customer ranking table:</strong> customer, recency, frequency, monetary value, segment</div>
+        </div>
+      </div>
+      <p><strong>Show:</strong> customer value segments, repeat behavior, and where retention drops after acquisition.</p>
+
+      <h3>Dashboard C: Logistics and Reviews</h3>
+      <div class="wireframe">
+        <div class="wireframe-header">Logistics and Reviews</div>
+        <div class="wire-grid">
+          <div class="wire-card span6"><strong>Late-delivery rate by state</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span6"><strong>Delivery delay category by review</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span8"><strong>Delay vs review scatter</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span4"><strong>Correlation -0.267</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span12"><strong>State and seller risk table</strong><div class="chart-placeholder"></div></div>
+        </div>
+      </div>
+      <p><strong>Show:</strong> states and seller/category combinations with weak delivery performance and lower reviews.</p>
+
+      <h3>Dashboard D: Products and Sellers</h3>
+      <div class="wireframe">
+        <div class="wireframe-header">Products and Sellers</div>
+        <div class="wire-grid">
+          <div class="wire-card span6"><strong>Revenue by category</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span6"><strong>Units by category</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span8"><strong>Category: revenue vs average review</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span4"><strong>Top sellers</strong><div class="chart-placeholder"></div></div>
+          <div class="wire-card span12"><strong>Seller detail:</strong> state, revenue, units, orders, average review</div>
+        </div>
+      </div>
+      <p><strong>Show:</strong> revenue concentration, category quality, and seller performance.</p>
+
+      <h3>Dashboard E: Recommendations</h3>
+      <div class="recommendation"><strong>1. Retention:</strong> Create win-back campaigns for At Risk and Hibernating customers, while protecting Champions and Loyal Customers.</div>
+      <div class="recommendation"><strong>2. Logistics:</strong> Prioritize sellers and states with late-delivery rates above the 6.8% overall average.</div>
+      <div class="recommendation"><strong>3. Customer experience:</strong> Investigate why 4+ day delivery delays correspond with weaker reviews.</div>
+      <div class="recommendation"><strong>4. Product:</strong> Compare high-revenue categories with low average review scores before expansion.</div>
+      <div class="recommendation"><strong>5. Cohorts:</strong> Compare acquisition cohorts to identify product, promotion, or fulfillment changes associated with better retention.</div>
+    </section>
+
+    <section>
+      <h2>8. Tableau calculated fields and filters</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Calculated fields</h3>
+          <pre>Revenue
+SUM([product_revenue])
+
+AOV
+SUM([product_revenue]) / COUNTD([order_id])
+
+Late Delivery Rate
+SUM(IF [delivery_vs_estimate_days] &gt; 0 THEN 1 ELSE 0 END)
+/ COUNT([order_id])
+
+Repeat Customer
+IF COUNTD([order_id]) &gt; 1 THEN "Repeat" ELSE "One-time" END</pre>
+        </div>
+        <div class="card">
+          <h3>Shared filters</h3>
+          <ul>
+            <li><code>purchase_month</code></li>
+            <li><code>customer_state</code></li>
+            <li><code>order_status</code></li>
+            <li><code>delivery_category</code></li>
+            <li><code>product_category_name_english</code></li>
+            <li><code>segment</code></li>
+          </ul>
+          <p>Use only the filters that apply to the dashboard. Keep purchase month and category available as global filters where possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>9. Project caveats</h2>
+      <details open>
+        <summary>Data limitations</summary>
+        <p>The Olist dataset is historical and descriptive. It does not prove that delivery delays cause lower review scores. Missing delivery, review, and comment fields may affect calculated averages.</p>
+      </details>
+      <details>
+        <summary>Metric definitions</summary>
+        <p>Revenue excludes freight unless explicitly labeled gross revenue. Repeat customer means a unique customer with more than one order. Late delivery means customer delivery is later than the estimated date.</p>
+      </details>
+      <details>
+        <summary>Tableau use</summary>
+        <p>Use relationships rather than raw joins where Tableau supports them. Keep one primary order fact and use the analytical aggregate tables for independent dashboard worksheets.</p>
+      </details>
+      <details>
+        <summary>License</summary>
+        <p>The source dataset is licensed CC BY-NC-SA 4.0. The Tableau project should remain a non-commercial portfolio deliverable.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
