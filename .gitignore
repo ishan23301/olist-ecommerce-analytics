@@ -1,0 +1,8 @@
+data/raw/
+data/olist.zip
+.DS_Store
+*.pyc
+__pycache__/
+.venv/
+tableau/*.twb
+tableau/*.twbx
