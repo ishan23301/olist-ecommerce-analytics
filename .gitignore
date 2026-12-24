@@ -4,5 +4,6 @@ data/olist.zip
 *.pyc
 __pycache__/
 .venv/
+bin/
 tableau/*.twb
 tableau/*.twbx
