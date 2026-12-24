@@ -2,6 +2,8 @@
 
 An end-to-end Tableau analytics project built from the Brazilian E-Commerce Public Dataset by Olist.
 
+Repository: https://github.com/ishan23301/olist-ecommerce-analytics
+
 ## Project goal
 
 Analyze sales, customer retention, logistics performance, category performance, and the relationship between delivery delays and review scores.
